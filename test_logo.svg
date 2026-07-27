@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" width="980" height="300">
+  <defs>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="50%" stop-color="#00c6ff" />
+      <stop offset="100%" stop-color="#0072ff" />
+    </linearGradient>
+    <linearGradient id="leftBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#009efd" />
+    </linearGradient>
+    <linearGradient id="rightBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a8ff" />
+      <stop offset="100%" stop-color="#0058ff" />
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#0072ff" />
+    </linearGradient>
+    <linearGradient id="sysGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5ce1e6" />
+      <stop offset="100%" stop-color="#00f2fe" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#hexGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 111 58.5 L 150 36 L 249 93 L 249 138" />
+    <path d="M 249 162 L 249 207 L 150 264 L 111 241.5" />
+    <path d="M 90 229.5 L 51 207 L 51 93 L 90 70.5" />
+  </g>
+  <path d="M 150 78 L 132 78 L 88 190 L 115 190 Z" fill="url(#leftBarGrad)" />
+  <path d="M 150 78 L 168 78 L 212 190 L 185 190 Z" fill="url(#rightBarGrad)" />
+  <circle cx="150" cy="148" r="10" fill="#FFFFFF" />
+  <text x="290" y="175" font-family="'Montserrat', 'Inter', 'Arial Black', sans-serif" font-size="115" font-weight="900" letter-spacing="-2"><tspan fill="#FFFFFF">APEX</tspan><tspan fill="url(#coreGrad)">CORE</tspan></text>
+  <text x="295" y="235" font-family="'Montserrat', 'Inter', 'Arial Black', sans-serif" font-size="38" font-weight="800" fill="url(#sysGrad)" letter-spacing="18">SISTEMAS</text>
+</svg>

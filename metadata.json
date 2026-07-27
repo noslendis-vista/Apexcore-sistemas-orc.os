@@ -1,0 +1,8 @@
+{
+  "name": "Vista Aérea App Orçamentos",
+  "description": "Responsive web app to manage clients, products, and generate professional PDF service quotes directly from your mobile browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

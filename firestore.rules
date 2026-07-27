@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Safety Catch-all Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (request.auth.token.email == 'contato@vistaaereavix.com.br' || request.auth.token.email == 'vistaaereavix@gmail.com');
+    }
+
+    function isNotBlocked() {
+      return !exists(/databases/$(database)/documents/users/$(request.auth.uid)) || 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.blocked != true;
+    }
+
+    function isVerified() {
+      return isSignedIn() && isNotBlocked();
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 1. Users Collection and User Subcollections (Isolated data per account)
+    match /users/{userId} {
+      allow read, create, update, delete: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+      
+      match /settings/{docId} {
+        allow read, write: if isAdmin() || (isVerified() && request.auth.uid == userId);
+      }
+      match /clientes/{docId} {
+        allow read, write: if isAdmin() || (isVerified() && request.auth.uid == userId);
+      }
+      match /produtos/{docId} {
+        allow read, write: if isAdmin() || (isVerified() && request.auth.uid == userId);
+      }
+      match /orcamentos/{docId} {
+        allow read, write: if isAdmin() || (isVerified() && request.auth.uid == userId);
+      }
+      match /ordens_servico/{docId} {
+        allow read, write: if isAdmin() || (isVerified() && request.auth.uid == userId);
+      }
+    }
+  }
+}
